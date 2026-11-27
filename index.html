@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>55 Alive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>55 Alive</h1>
+    <div id="roundInfo">Ready to deal</div>
+    <span class="grow"></span>
+    <button class="btn" id="scoresBtn" type="button">Scores</button>
+    <button class="btn" id="histBtn" type="button">History</button>
+    <button class="btn" id="newBtn" type="button">New game</button>
+  </header>
+  <main class="table">
+    <section class="opps" id="opps" aria-label="Opponents"></section>
+    <section class="center">
+      <div class="pile"><button class="pilebtn back" id="deckBtn" type="button" aria-label="Draw from the pile"></button><span id="deckCount">Pile</span></div>
+      <div class="pile"><button class="pilebtn" id="discBtn" type="button" aria-label="Take the top discard"></button><span>Discard</span></div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </section>
+    <section class="me">
+      <div class="mehead">
+        <b>Your hand</b><span class="chip" id="myDealer" hidden>dealer</span><span class="chip out" id="myOut" hidden>out</span>
+        <span class="stat">Total <strong id="myTotal">0</strong></span>
+        <span class="stat">Unmelded <strong id="myDead">0</strong></span>
+        <span class="grow"></span>
+        <label class="tog"><input type="checkbox" id="showMelds" checked> Group melds</label>
+        <button class="btn" id="hintBtn" type="button">Hint</button>
+        <button class="btn primary" id="discardBtn" type="button" disabled>Discard</button>
+      </div>
+      <div class="hand" id="hand"></div>
+    </section>
+  </main>
+  <details class="log" open><summary>Table talk</summary><ol id="log" reversed></ol></details>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<script src="js/game.js"></script>
+</body>
+</html>
