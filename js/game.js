@@ -1,4 +1,6 @@
 {
+const VERSION='2.3.0';
+const $v=document.getElementById('ver');if($v)$v.textContent=`55 Alive · version ${VERSION}`;
 const RN=['★','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const SU=['♠','♥','♦','♣'];
 const NAME_SETS={"random": ["Ada", "Bix", "Cora", "Dex", "Edie", "Finn", "Gus", "Hattie", "George", "Martha", "John", "Abigail", "James", "Dolley", "Abe", "Mary", "Teddy", "Edith", "Franklin", "Eleanor", "Harry", "Bess", "Ike", "Mamie", "Jackie", "Lyndon", "Lady Bird", "Richard", "Pat", "Gerald", "Betty", "Jimmy", "Rosalynn", "Ronald", "Nancy", "Barbara", "Bill", "Hillary", "Laura", "Barack", "Michelle", "Donald", "Melania", "Joe", "Jill", "Floyd", "Harold", "Esther", "Orville", "Jane", "Karl", "Florence", "Iantha", "Wendell", "Al", "Gretchen", "Rudy", "Lola", "Arne", "Susan", "Jesse", "Terry", "Tim", "Mark", "Gwen", "Robert", "Belle", "Gaylord", "Carrie Lee", "Patrick", "Jean", "Lee", "Joyce", "Tony", "Sheila", "Tommy", "Sue Ann", "Scott", "Laurie", "Jim", "Jessica", "Tonette", "Kathy", "Lars", "Ole", "Lena", "Sigrid", "Bjørn", "Astrid", "Knut", "Solveig", "Erik", "Kari", "Gunnar", "Ingrid", "Torvald", "Liv", "Anders", "Marit", "Hans", "Greta", "Fritz", "Liesel", "Klaus", "Heidi", "Otto", "Elke", "Wilhelm", "Hilde", "Dieter", "Ursula", "Gerhard", "Brigitte", "Helmut", "Frieda", "Philip", "Isabel", "Ernst", "Gisela", "Rolf", "Annelise", "Ragnhild", "Torstein", "Ingeborg", "Halvor"], "mn": ["Floyd", "Ada", "Harold", "Esther", "Orville", "Jane", "Karl", "Florence", "Wendell", "Mary", "Al", "Gretchen", "Rudy", "Arne", "Susan", "Jesse", "Terry", "Tim", "Mark", "Gwen"], "wi": ["Robert", "Belle", "Gaylord", "Carrie Lee", "Patrick", "Jean", "Lee", "Joyce", "Tony", "Sheila", "Tommy", "Sue Ann", "Scott", "Laurie", "Jim", "Jessica", "Tonette", "Kathy", "Philip", "Isabel"], "no": ["Lars", "Ole", "Lena", "Sigrid", "Bjørn", "Astrid", "Knut", "Solveig", "Erik", "Kari", "Gunnar", "Ingrid", "Torvald", "Liv", "Anders", "Marit", "Ragnhild", "Torstein", "Ingeborg", "Halvor"], "de": ["Hans", "Greta", "Fritz", "Liesel", "Klaus", "Heidi", "Otto", "Elke", "Wilhelm", "Hilde", "Dieter", "Ursula", "Gerhard", "Brigitte", "Helmut", "Frieda", "Ernst", "Gisela", "Rolf", "Annelise"]};
@@ -102,7 +104,7 @@ function nextTurn(){
   else{G.phase=G.outBy===null?'draw':'final';
     if(G.phase==='final'){G.autoIn=3;const g=G,t=G.turn;const iv=setInterval(()=>{
       if(G!==g||G.phase!=='final'||G.turn!==t){clearInterval(iv);return}
-      if(--G.autoIn<=0){clearInterval(iv);humanDraw(false)}else render()},1000)}
+      if(--G.autoIn<=0){clearInterval(iv);humanDraw(false,true)}else render()},1000)}
     render()}
 }
 function aiTurn(){
@@ -133,10 +135,10 @@ function endTurn(i,wentOut){
   if(G.outBy!==null&&G.finalLeft<=0){G.phase='done';render();const g=G;setTimeout(()=>{if(G===g)endRound()},600);return}
   G.turn=(i+1)%G.players.length;nextTurn();
 }
-function humanDraw(fromDiscard){
+function humanDraw(fromDiscard,auto){
   const me=G.players[0];
-  if(fromDiscard){if(G.phase!=='draw')return;G.drawn=G.discard.pop();log(`You take the ${cardName(G.drawn)}.`)}
-  else{if(G.phase!=='draw'&&G.phase!=='final')return;G.drawn=drawPile()}
+  if(fromDiscard){if(G.phase!=='draw')return;G.drawn=G.discard.pop();G.myHow=`take the ${cardName(G.drawn)}`}
+  else{if(G.phase!=='draw'&&G.phase!=='final')return;G.drawn=drawPile();G.myHow=G.phase==='final'?(auto?'are dealt a last card automatically':'draw a last card'):'draw'}
   me.hand.push(G.drawn);G.phase=G.phase==='draw'?'discard':'finalDiscard';sel=null;hint=null;render();
 }
 function humanDiscard(){
@@ -144,7 +146,7 @@ function humanDiscard(){
   const me=G.players[0],card=me.hand.find(c=>c.id===sel);if(!card)return;
   const final=G.phase==='finalDiscard';
   me.hand=me.hand.filter(c=>c!==card);G.discard.push(card);G.drawn=null;
-  log(`You throw the ${cardName(card)}.`);
+  log(`You ${G.myHow||'draw'} and throw the ${cardName(card)}.`);
   endTurn(0,!final&&solve(me.hand,G.wr).cost===0);
 }
 function showHint(){
@@ -159,6 +161,7 @@ function showHint(){
 }
 function endRound(){
   G.players.forEach((p,i)=>{const pts=i===G.outBy?0:solve(p.hand,G.wr).cost;p.last=pts;p.scores.push(pts);p.total+=pts});
+  log(`Round ${G.n-2} scores: `+[...G.players].sort((a,b)=>a.last-b.last||a.total-b.total).map(p=>`${p.name} ${p.out?'out, 0':'+'+p.last} (total ${p.total})`).join(', ')+'.');
   const rows=G.players.map((p,i)=>`<div class="res"><div class="hd"><b>${esc(p.name)}</b>${i===G.outBy?' <span class="chip out">out</span>':''}</div><div class="mini">${handHTML(p.hand,false)}</div><div class="pts">+${p.last}<small>total ${p.total}</small></div></div>`).join('');
   const last=G.n===13;
   let head=`<h2>Round ${G.n-2} scored</h2><p>${G.players[G.outBy].name==='You'?'You went':esc(G.players[G.outBy].name)+' went'} out with ${G.n} cards. Unmelded cards count against each player.</p>`;
@@ -166,7 +169,7 @@ function endRound(){
     const st=[...G.players].sort((a,b)=>a.total-b.total);
     head=`<h2>${st[0].ai?esc(st[0].name)+' wins':'You win!'}</h2><p>Final scores, lowest wins: ${st.map(p=>`${esc(p.name)} ${p.total}`).join(', ')}.</p>`;
     if(!G.saved){G.saved=true;const me=G.players[0];
-      saveGame({t:Date.now(),n:G.players.length,diff:G.diff,score:me.total,place:1+st.filter(p=>p.total<me.total).length,won:st[0].total===me.total,winner:st[0].ai?st[0].name:'You',best:st[0].total});}
+      saveGame({t:Date.now(),v:VERSION,n:G.players.length,diff:G.diff,score:me.total,place:1+st.filter(p=>p.total<me.total).length,won:st[0].total===me.total,winner:st[0].ai?st[0].name:'You',best:st[0].total});}
   }
   G.dealer=(G.dealer+1)%G.players.length;G.n++;
   openModal(head+rows+`<div class="row"><button class="btn primary" id="goNext" type="button">${last?'Play again':`Deal round ${G.n-2}: ${G.n} cards, ${rankName(G.n)} wild`}</button><button class="btn" id="goScores" type="button">Score sheet</button></div>`);
@@ -229,7 +232,7 @@ function scores(){
 }
 function setup(){
   let o=5,d='normal',nm='random';try{o=+(localStorage.getItem('55a-opps')||5);d=localStorage.getItem('55a-diff')||'normal';nm=localStorage.getItem('55a-names')||'random'}catch(e){}
-  openModal(`<h2>55 Alive</h2><p>Eleven rounds, from 3 cards up to 13. Each round the card matching the hand size is wild, along with the jokers. Make runs and sets, go out, and keep your leftover points low.</p>
+  openModal(`<h2>55 Alive</h2><p class="ver">Version ${VERSION}</p><p>Eleven rounds, from 3 cards up to 13. Each round the card matching the hand size is wild, along with the jokers. Make runs and sets, go out, and keep your leftover points low.</p>
   <div class="row"><label class="field">Computer players<select id="oppSel">${[1,2,3,4,5,6,7,8].map(n=>`<option${n===o?' selected':''}>${n}</option>`).join('')}</select></label>
   <label class="field">Opponents play<select id="diffSel"><option value="normal"${d==='normal'?' selected':''}>Sharp</option><option value="easy"${d==='easy'?' selected':''}>Casual</option><option value="chaotic"${d==='chaotic'?' selected':''}>Chaotic</option><option value="mixed"${d==='mixed'?' selected':''}>Mixed</option></select></label>
   <label class="field">Names<select id="nameSel">${[['random','Random'],['mn','Minnesota'],['wi','Wisconsin'],['de','German'],['no','Norwegian']].map(([v,t])=>`<option value="${v}"${v===nm?' selected':''}>${t}</option>`).join('')}</select></label>
@@ -265,18 +268,21 @@ function setup(){
 function loadHist(){try{const h=JSON.parse(localStorage.getItem('55a-history')||'[]');return Array.isArray(h)?h:[]}catch(e){return[]}}
 function saveGame(g){try{const h=loadHist();h.unshift(g);localStorage.setItem('55a-history',JSON.stringify(h.slice(0,500)))}catch(e){}}
 function showHistory(){
-  const h=loadHist(),n=h.length;
+  const all=loadHist(),h=all.filter(g=>g.v===VERSION),n=h.length,older=all.length-n;
   const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):'–';
   const wins=h.filter(g=>g.won).length;
   const best=n?Math.min(...h.map(g=>+g.score)):'–';
   const counts=[...new Set(h.map(g=>+g.n))].sort((a,b)=>a-b);
   const byN=counts.map(k=>{const s=h.filter(g=>+g.n===k);return `<tr><td>${k} players</td><td>${s.length}</td><td>${s.filter(g=>g.won).length}</td><td>${avg(s.map(g=>+g.score))}</td><td>${Math.min(...s.map(g=>+g.score))}</td></tr>`}).join('');
-  const recent=h.slice(0,15).map(g=>`<tr><td>${esc(new Date(+g.t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))}</td><td>${+g.n}</td><td>${({easy:'Casual',chaotic:'Chaotic',mixed:'Mixed'})[g.diff]||'Sharp'}</td><td>${+g.score}</td><td>${+g.place} of ${+g.n}</td><td>${esc(g.winner)}${g.winner==='You'?'':' ('+(+g.best)+')'}</td></tr>`).join('');
-  openModal(`<h2>Your history</h2>${n?`<p>${n} game${n===1?'':'s'} finished in this browser. ${wins} win${wins===1?'':'s'} (${Math.round(wins/n*100)}%), average score ${avg(h.map(g=>+g.score))}, best game ${best}, average place ${avg(h.map(g=>+g.place))}.</p>
-  <div class="scroll"><table class="sc"><thead><tr><th>Table size</th><th>Games</th><th>Wins</th><th>Avg score</th><th>Best</th></tr></thead><tbody>${byN}</tbody></table></div>
+  const recent=all.slice(0,15).map(g=>`<tr><td>${esc(new Date(+g.t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))}</td><td>${esc(g.v||'before 2.3.0')}</td><td>${+g.n}</td><td>${({easy:'Casual',chaotic:'Chaotic',mixed:'Mixed'})[g.diff]||'Sharp'}</td><td>${+g.score}</td><td>${+g.place} of ${+g.n}</td><td>${esc(g.winner)}${g.winner==='You'?'':' ('+(+g.best)+')'}</td></tr>`).join('');
+  const stats=n?`<p>Version ${VERSION}: ${n} game${n===1?'':'s'} finished in this browser. ${wins} win${wins===1?'':'s'} (${Math.round(wins/n*100)}%), average score ${avg(h.map(g=>+g.score))}, best game ${best}, average place ${avg(h.map(g=>+g.place))}.</p>
+  <div class="scroll"><table class="sc"><thead><tr><th>Table size</th><th>Games</th><th>Wins</th><th>Avg score</th><th>Best</th></tr></thead><tbody>${byN}</tbody></table></div>`
+  :`<p>No games finished in version ${VERSION} yet. Stats start fresh with each new version.</p>`;
+  const note=older?`<p class="ver">Stats count version ${VERSION} only. ${older} game${older===1?'':'s'} from earlier versions ${older===1?'is':'are'} still listed below.</p>`:'';
+  openModal(`<h2>Your history</h2>${all.length?`${stats}${note}
   <p style="margin-top:18px"><b>Recent games</b></p>
-  <div class="scroll"><table class="sc"><thead><tr><th>Date</th><th>Players</th><th>Opponents</th><th>You</th><th>Place</th><th>Winner</th></tr></thead><tbody>${recent}</tbody></table></div>`:'<p>No finished games yet. Your results are saved here, in this browser, after each full game.</p>'}
-  <div class="row"><button class="btn primary" id="closeH" type="button">Back to the table</button>${n?'<button class="btn" id="clearH" type="button">Clear history</button>':''}</div>`);
+  <div class="scroll"><table class="sc"><thead><tr><th>Date</th><th>Version</th><th>Players</th><th>Opponents</th><th>You</th><th>Place</th><th>Winner</th></tr></thead><tbody>${recent}</tbody></table></div>`:'<p>No finished games yet. Your results are saved here, in this browser, after each full game.</p>'}
+  <div class="row"><button class="btn primary" id="closeH" type="button">Back to the table</button>${all.length?'<button class="btn" id="clearH" type="button">Clear history</button>':''}</div>`);
   $('closeH').onclick=backToTable;
   const c=$('clearH');if(c)c.onclick=()=>{if(c.dataset.sure){try{localStorage.removeItem('55a-history')}catch(e){}showHistory()}else{c.dataset.sure=1;c.textContent='Tap again to erase all history'}};
 }

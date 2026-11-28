@@ -1,5 +1,7 @@
 # 55 Alive
 
+Current version: 2.3.0
+
 A browser version of 55 Alive, a family rummy game in the Three Thirteen style. You play against 1 to 8 computer players over 11 rounds, from 3 cards up to 13, and the lowest total wins.
 
 ## Source
@@ -70,13 +72,13 @@ The start screen also has collapsible Player types, Name sets, House rules and O
 ## At the table
 
 - Each seat shows the player's name, card count, running total, and badges for dealer, chaotic and out. You get dealer and out badges next to Your hand too.
-- Table talk logs every draw and throw, who deals each round, and who goes out.
+- Table chit chat logs every draw and throw, who deals each round, who goes out, and each round's scores with running totals.
 - The Scores sheet lists every round. Zeros are green, the highest score in a round is red, and scores between run through yellow and orange. The Total and Place rows use the same green to red scale, and tied players share a place (T-2nd).
 - The round summary shows every hand laid out in melds with the points scored.
 
 ## Saved data
 
-The game uses the browser's local storage, never cookies. It remembers the number of computer players, the opponent style, the name set, and a history of up to 500 finished games (date, table size, opponent style, your score, your place and the winner). History shows totals, win rate, average score, best game and average place, broken down by table size. Clear history erases it after a second confirming tap.
+The game uses the browser's local storage, never cookies. It remembers the number of computer players, the opponent style, the name set, and a history of up to 500 finished games (date, table size, opponent style, your score, your place and the winner). History shows totals, win rate, average score, best game and average place, broken down by table size, for the current version only. The Recent games list shows every saved game with the version it was played in. Clear history erases it after a second confirming tap.
 
 Local storage belongs to one browser on one computer. It does not sync between devices, and the online and local copies keep separate histories. Some browsers tie saved data to the file's location, so moving `index.html` to another folder may start a fresh history. A game left before the final round is not recorded.
 
@@ -84,3 +86,67 @@ Local storage belongs to one browser on one computer. It does not sync between d
 
 - If two or more players tie for the lowest total, the end screen names only one winner. The score sheet shows the tie correctly.
 - A game in progress is not saved. Reloading the page starts over.
+
+## Versions
+
+### 2.3.0 (2026-11-27)
+
+- Each saved game records the version it was played in, shown in a Version column in Recent games.
+- History stats count only games from the current version, so they start fresh with each new version. Games from earlier versions stay in the Recent games list.
+
+### 2.2.0 (2026-11-27)
+
+- Version number shown on the start screen and at the bottom of the table. It is set in `js/game.js` as `VERSION`.
+
+### 2.1.0 (2026-11-27)
+
+- Renamed the log to Table chit chat.
+- Each round's scores and running totals are logged at the end of the round.
+- Your draws are logged with your throws, including the automatic last draw.
+- Larger hand cards on phones, matching the size of the piles, with no overlap so every card is easy to tap.
+
+### 2.0.0 (2026-11-27)
+
+- Split the single page into `index.html`, `css/style.css`, `js/game.js` and `img/rules.jpg`.
+- Added this README and a zip for running locally.
+
+### 1.6.0 (2026-11-27)
+
+- Start screen hides the table, with its own History button.
+- Original rule sheet photo on the start screen.
+- Dealer badge next to Your hand when you deal.
+- Fixed log numbers being cut off on the left.
+
+### 1.5.0 (2026-11-27)
+
+- Names dropdown with Random, Minnesota, Wisconsin, German and Norwegian sets, 20 names in each state and heritage set.
+- Computer players use first names only.
+- Collapsible Name sets section on the start screen.
+
+### 1.4.0 (2026-11-27)
+
+- Chaotic and Mixed opponent styles, with an orange chaotic badge.
+- Collapsible Player types section on the start screen.
+- Plus and minus markers on every collapsible section.
+
+### 1.3.0 (2026-11-27)
+
+- Aces can be high in a run (Q-K-A), with no wrapping (K-A-2).
+- Score sheet colors: zeros green, the highest score in each round red, with yellow and orange between, and the same scale on the Total and Place rows.
+- Out badge next to Your hand when you go out.
+- Automatic last draw with a 3 second countdown after someone else goes out.
+- Reworded house rules.
+
+### 1.2.0 (2026-11-26)
+
+- History of finished games, with overall, per table size and recent game views, and Clear history.
+- Place row on the score sheet, with ties shown as T-2nd.
+
+### 1.1.0 (2026-11-26)
+
+- Card back on the draw pile, and stacked edges on both piles.
+
+### 1.0.0 (2026-11-26)
+
+- First version: play against 1 to 8 computer players over 11 rounds, Sharp or Casual opponents, automatic meld grouping, hints, score sheet, round summaries and a play log.
+- A third deck is added for 7 or more players.
