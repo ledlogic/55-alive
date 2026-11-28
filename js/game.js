@@ -1,5 +1,5 @@
 {
-const VERSION='2.3.0';
+const VERSION='2.3.1';
 const $v=document.getElementById('ver');if($v)$v.textContent=`55 Alive · version ${VERSION}`;
 const RN=['★','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const SU=['♠','♥','♦','♣'];
@@ -37,7 +37,7 @@ function solve(hand,wr){
     best={cost:sub.cost+val(c.card.r),melds:sub.melds,dead:[c.card,...sub.dead],extraW:sub.extraW};
     const tryM=(m,remaining,wl)=>{const s=rec(remaining,wl,true);if(s.cost<best.cost)best={cost:s.cost,melds:[m,...s.melds],dead:s.dead,extraW:s.extraW}};
     // an ace can wait at the high end for a Q-K-A run
-    if(c.r===1&&rest.some(x=>x.card.s===suit&&x.r>=12&&x.r<=13)){
+    if(c.r===1&&rest.some(x=>x.card.s===suit&&x.r>=2&&x.r<=13&&13-x.r<=w)){
       const s=rec([...rest,{card:c.card,r:14}],w,formed);
       if(s.cost<best.cost)best=s;
     }
@@ -208,7 +208,7 @@ function render(){
   if(ph==='draw')st='Your turn. Draw from the pile or take the discard.';
   else if(ph==='discard'||ph==='finalDiscard'){
     if(selCard){const left=solve(me.hand.filter(c=>c!==selCard),G.wr).cost;st=ph==='discard'&&left===0?`Throw the ${cardName(selCard)} and you go out!`:`Throwing the ${cardName(selCard)} leaves ${left} points. Tap it again to throw.`}
-    else st=ph==='discard'?'Pick a card to throw away.':'Last card. Throw one, and what is left is scored.';
+    else st=ph==='discard'?'Pick a card to throw away.':'Last card. Throw one, and what is left will be scored.';
   }
   else if(ph==='final')st=`${G.players[G.outBy].name} went out. Drawing your last card in ${G.autoIn}… (or tap the pile).`;
   else if(ph==='ai')st=`${G.players[G.turn].name} is playing…`;

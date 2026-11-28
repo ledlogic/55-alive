@@ -1,6 +1,6 @@
 # 55 Alive
 
-Current version: 2.3.0
+Current version: 2.3.1
 
 A browser version of 55 Alive, a family rummy game in the Three Thirteen style. You play against 1 to 8 computer players over 11 rounds, from 3 cards up to 13, and the lowest total wins.
 
@@ -88,6 +88,11 @@ Local storage belongs to one browser on one computer. It does not sync between d
 - A game in progress is not saved. Reloading the page starts over.
 
 ## Versions
+
+### 2.3.1 (2026-11-27)
+
+- Fixed ace-high runs that use wilds. A run like J-wild-wild-A, with wilds standing in for the queen and king, is now found for you and for the computer players.
+- The message after your last draw now reads, "Last card. Throw one, and what is left will be scored."
 
 ### 2.3.0 (2026-11-27)
 
