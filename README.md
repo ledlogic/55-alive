@@ -1,6 +1,6 @@
 # 55 Alive
 
-Current version: 2.5.1
+Current version: 2.6.0
 
 A browser version of 55 Alive, a family rummy game in the Three Thirteen style. You play against 1 to 8 computer players over 11 rounds, from 3 cards up to 13, and the lowest total wins.
 
@@ -61,12 +61,13 @@ The title font loads from Google Fonts. Without an internet connection the game 
 
 | Set | Names | Source |
 |---|---|---|
-| Random | 185 | Every set below, plus presidents, first ladies and a few made-up names |
+| Random | 205 | Every set below, plus presidents, first ladies and a few made-up names |
 | Brazilian | 20 | Popular Brazilian first names |
 | Czech | 20 | Classic Czech first names |
 | German | 20 | Classic German first names |
 | Minnesota | 20 | First names of Minnesota governors and first ladies |
 | Norwegian | 20 | Classic Norwegian first names |
+| Telugu | 20 | Common Telugu first names |
 | Ukrainian | 20 | Classic Ukrainian first names |
 | Wisconsin | 20 | First names of Wisconsin governors and first ladies |
 
@@ -91,6 +92,10 @@ Local storage belongs to one browser on one computer. It does not sync between d
 - A game in progress is not saved. Reloading the page starts over.
 
 ## Versions
+
+### 2.6.0 (2026-11-30)
+
+- New Telugu name set, 20 names, also added to Random.
 
 ### 2.5.1 (2026-11-30)
 
