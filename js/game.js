@@ -1,9 +1,9 @@
 {
-const VERSION='2.3.1';
+const VERSION='2.4.0';
 const $v=document.getElementById('ver');if($v)$v.textContent=`55 Alive · version ${VERSION}`;
 const RN=['★','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const SU=['♠','♥','♦','♣'];
-const NAME_SETS={"random": ["Ada", "Bix", "Cora", "Dex", "Edie", "Finn", "Gus", "Hattie", "George", "Martha", "John", "Abigail", "James", "Dolley", "Abe", "Mary", "Teddy", "Edith", "Franklin", "Eleanor", "Harry", "Bess", "Ike", "Mamie", "Jackie", "Lyndon", "Lady Bird", "Richard", "Pat", "Gerald", "Betty", "Jimmy", "Rosalynn", "Ronald", "Nancy", "Barbara", "Bill", "Hillary", "Laura", "Barack", "Michelle", "Donald", "Melania", "Joe", "Jill", "Floyd", "Harold", "Esther", "Orville", "Jane", "Karl", "Florence", "Iantha", "Wendell", "Al", "Gretchen", "Rudy", "Lola", "Arne", "Susan", "Jesse", "Terry", "Tim", "Mark", "Gwen", "Robert", "Belle", "Gaylord", "Carrie Lee", "Patrick", "Jean", "Lee", "Joyce", "Tony", "Sheila", "Tommy", "Sue Ann", "Scott", "Laurie", "Jim", "Jessica", "Tonette", "Kathy", "Lars", "Ole", "Lena", "Sigrid", "Bjørn", "Astrid", "Knut", "Solveig", "Erik", "Kari", "Gunnar", "Ingrid", "Torvald", "Liv", "Anders", "Marit", "Hans", "Greta", "Fritz", "Liesel", "Klaus", "Heidi", "Otto", "Elke", "Wilhelm", "Hilde", "Dieter", "Ursula", "Gerhard", "Brigitte", "Helmut", "Frieda", "Philip", "Isabel", "Ernst", "Gisela", "Rolf", "Annelise", "Ragnhild", "Torstein", "Ingeborg", "Halvor"], "mn": ["Floyd", "Ada", "Harold", "Esther", "Orville", "Jane", "Karl", "Florence", "Wendell", "Mary", "Al", "Gretchen", "Rudy", "Arne", "Susan", "Jesse", "Terry", "Tim", "Mark", "Gwen"], "wi": ["Robert", "Belle", "Gaylord", "Carrie Lee", "Patrick", "Jean", "Lee", "Joyce", "Tony", "Sheila", "Tommy", "Sue Ann", "Scott", "Laurie", "Jim", "Jessica", "Tonette", "Kathy", "Philip", "Isabel"], "no": ["Lars", "Ole", "Lena", "Sigrid", "Bjørn", "Astrid", "Knut", "Solveig", "Erik", "Kari", "Gunnar", "Ingrid", "Torvald", "Liv", "Anders", "Marit", "Ragnhild", "Torstein", "Ingeborg", "Halvor"], "de": ["Hans", "Greta", "Fritz", "Liesel", "Klaus", "Heidi", "Otto", "Elke", "Wilhelm", "Hilde", "Dieter", "Ursula", "Gerhard", "Brigitte", "Helmut", "Frieda", "Ernst", "Gisela", "Rolf", "Annelise"]};
+const NAME_SETS={"random": ["Ada", "Bix", "Cora", "Dex", "Edie", "Finn", "Gus", "Hattie", "George", "Martha", "John", "Abigail", "James", "Dolley", "Abe", "Mary", "Teddy", "Edith", "Franklin", "Eleanor", "Harry", "Bess", "Ike", "Mamie", "Jackie", "Lyndon", "Lady Bird", "Richard", "Pat", "Gerald", "Betty", "Jimmy", "Rosalynn", "Ronald", "Nancy", "Barbara", "Bill", "Hillary", "Laura", "Barack", "Michelle", "Donald", "Melania", "Joe", "Jill", "Floyd", "Harold", "Esther", "Orville", "Jane", "Karl", "Florence", "Iantha", "Wendell", "Al", "Gretchen", "Rudy", "Lola", "Arne", "Susan", "Jesse", "Terry", "Tim", "Mark", "Gwen", "Robert", "Belle", "Gaylord", "Carrie Lee", "Patrick", "Jean", "Lee", "Joyce", "Tony", "Sheila", "Tommy", "Sue Ann", "Scott", "Laurie", "Jim", "Jessica", "Tonette", "Kathy", "Lars", "Ole", "Lena", "Sigrid", "Bjørn", "Astrid", "Knut", "Solveig", "Erik", "Kari", "Gunnar", "Ingrid", "Torvald", "Liv", "Anders", "Marit", "Hans", "Greta", "Fritz", "Liesel", "Klaus", "Heidi", "Otto", "Elke", "Wilhelm", "Hilde", "Dieter", "Ursula", "Gerhard", "Brigitte", "Helmut", "Frieda", "Philip", "Isabel", "Ernst", "Gisela", "Rolf", "Annelise", "Ragnhild", "Torstein", "Ingeborg", "Halvor", "Jan", "Petr", "Pavel", "Tomáš", "Jiří", "Josef", "Václav", "Karel", "Miroslav", "Zdeněk", "Jana", "Marie", "Eva", "Hana", "Lenka", "Kateřina", "Věra", "Alena", "Lucie", "Zuzana"], "mn": ["Floyd", "Ada", "Harold", "Esther", "Orville", "Jane", "Karl", "Florence", "Wendell", "Mary", "Al", "Gretchen", "Rudy", "Arne", "Susan", "Jesse", "Terry", "Tim", "Mark", "Gwen"], "wi": ["Robert", "Belle", "Gaylord", "Carrie Lee", "Patrick", "Jean", "Lee", "Joyce", "Tony", "Sheila", "Tommy", "Sue Ann", "Scott", "Laurie", "Jim", "Jessica", "Tonette", "Kathy", "Philip", "Isabel"], "no": ["Lars", "Ole", "Lena", "Sigrid", "Bjørn", "Astrid", "Knut", "Solveig", "Erik", "Kari", "Gunnar", "Ingrid", "Torvald", "Liv", "Anders", "Marit", "Ragnhild", "Torstein", "Ingeborg", "Halvor"], "de": ["Hans", "Greta", "Fritz", "Liesel", "Klaus", "Heidi", "Otto", "Elke", "Wilhelm", "Hilde", "Dieter", "Ursula", "Gerhard", "Brigitte", "Helmut", "Frieda", "Ernst", "Gisela", "Rolf", "Annelise"], "cz": ["Jan", "Petr", "Pavel", "Tomáš", "Jiří", "Josef", "Václav", "Karel", "Miroslav", "Zdeněk", "Jana", "Marie", "Eva", "Hana", "Lenka", "Kateřina", "Věra", "Alena", "Lucie", "Zuzana"]};
 const $=id=>document.getElementById(id);
 let uid=0,G=null,sel=null,hint=null;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -62,14 +62,22 @@ function solve(hand,wr){
   const r=rec(nat,wilds.length,false);
   let wi=0;
   const melds=r.melds.map(m=>({type:m.type,start:m.start,cards:[...m.cards],wilds:wilds.slice(wi,wi+=m.w)}));
-  if(r.extraW&&melds.length){melds[0].wilds.push(...wilds.slice(wi,wi+r.extraW));wi+=r.extraW}
+  if(r.extraW&&melds.length){
+    // spare wilds go to a set if there is one, otherwise to a run that still has room (a run can span at most 14 ranks)
+    const tgt=melds.find(m=>m.type==='set')||melds.find(m=>m.cards.length+m.wilds.length+r.extraW<=14)||melds[0];
+    tgt.wilds.push(...wilds.slice(wi,wi+r.extraW));wi+=r.extraW}
   return {cost:r.cost,melds,dead:[...r.dead,...wilds.slice(wi)]};
 }
 function meldOrder(m){
   if(m.type!=='run')return[...m.cards,...m.wilds];
-  const ws=[...m.wilds],out=[];let r=m.start;const total=m.cards.length+m.wilds.length;
-  while(out.length<total){const n=m.cards.find(c=>c.r===r||(r===14&&c.r===1&&m.start>1));if(n)out.push(n);else if(ws.length)out.push(ws.shift());else break;r++}
-  return out.concat(ws);
+  // ace is high unless the run starts at 1; wilds fill gaps, then extend upward to A, then downward (no wrapping)
+  const rk=c=>c.r===1?(m.start===1?1:14):c.r;
+  const total=m.cards.length+m.wilds.length,ranks=m.cards.map(rk);
+  const lo=ranks.length?Math.min(...ranks):m.start;
+  const start=Math.max(1,Math.min(lo,15-total));
+  const ws=[...m.wilds],out=[];
+  for(let r=start;out.length<total&&r<=14;r++){const n=m.cards.find(c=>rk(c)===r);out.push(n||ws.shift())}
+  return out.concat(ws).filter(Boolean);
 }
 function options(hand,wr){
   return hand.map(card=>({card,cost:solve(hand.filter(c=>c!==card),wr).cost}))
@@ -235,7 +243,7 @@ function setup(){
   openModal(`<h2>55 Alive</h2><p class="ver">Version ${VERSION}</p><p>Eleven rounds, from 3 cards up to 13. Each round the card matching the hand size is wild, along with the jokers. Make runs and sets, go out, and keep your leftover points low.</p>
   <div class="row"><label class="field">Computer players<select id="oppSel">${[1,2,3,4,5,6,7,8].map(n=>`<option${n===o?' selected':''}>${n}</option>`).join('')}</select></label>
   <label class="field">Opponents play<select id="diffSel"><option value="normal"${d==='normal'?' selected':''}>Sharp</option><option value="easy"${d==='easy'?' selected':''}>Casual</option><option value="chaotic"${d==='chaotic'?' selected':''}>Chaotic</option><option value="mixed"${d==='mixed'?' selected':''}>Mixed</option></select></label>
-  <label class="field">Names<select id="nameSel">${[['random','Random'],['mn','Minnesota'],['wi','Wisconsin'],['de','German'],['no','Norwegian']].map(([v,t])=>`<option value="${v}"${v===nm?' selected':''}>${t}</option>`).join('')}</select></label>
+  <label class="field">Names<select id="nameSel">${[['random','Random'],['mn','Minnesota'],['wi','Wisconsin'],['de','German'],['no','Norwegian'],['cz','Czech']].map(([v,t])=>`<option value="${v}"${v===nm?' selected':''}>${t}</option>`).join('')}</select></label>
   <button class="btn primary" id="startBtn" type="button">Deal</button><button class="btn" id="splashHist" type="button">History</button></div>
   <details class="types"><summary><b>Player types</b></summary><dl>
   <div><dt>Sharp</dt><dd>Always makes the best play. Takes the discard only when it helps, and throws the card that leaves the fewest points.</dd></div>
@@ -249,6 +257,7 @@ function setup(){
   <div><dt>Wisconsin</dt><dd>First names of Wisconsin governors and first ladies, like Gaylord, Carrie Lee, Tommy, Tonette and Kathy.</dd></div>
   <div><dt>German</dt><dd>Classic German first names, like Hans, Greta, Fritz, Liesel and Helmut.</dd></div>
   <div><dt>Norwegian</dt><dd>Classic Norwegian first names, like Lars, Ole, Sigrid, Bjørn and Solveig.</dd></div>
+  <div><dt>Czech</dt><dd>Classic Czech first names, like Jan, Václav, Zdeněk, Kateřina and Věra.</dd></div>
   </dl></details>
   <details class="rules"><summary><b>House rules</b></summary><ul>
   <li>Use two decks with jokers. Seven or more players add a third deck so the 13-card round can be dealt.</li>

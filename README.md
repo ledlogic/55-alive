@@ -1,6 +1,6 @@
 # 55 Alive
 
-Current version: 2.3.1
+Current version: 2.4.0
 
 A browser version of 55 Alive, a family rummy game in the Three Thirteen style. You play against 1 to 8 computer players over 11 rounds, from 3 cards up to 13, and the lowest total wins.
 
@@ -61,11 +61,12 @@ The title font loads from Google Fonts. Without an internet connection the game 
 
 | Set | Names | Source |
 |---|---|---|
-| Random | 125 | Every set below, plus presidents, first ladies and a few made-up names |
+| Random | 145 | Every set below, plus presidents, first ladies and a few made-up names |
 | Minnesota | 20 | First names of Minnesota governors and first ladies |
 | Wisconsin | 20 | First names of Wisconsin governors and first ladies |
 | German | 20 | Classic German first names |
 | Norwegian | 20 | Classic Norwegian first names |
+| Czech | 20 | Classic Czech first names |
 
 The start screen also has collapsible Player types, Name sets, House rules and Original rule sheet sections.
 
@@ -88,6 +89,12 @@ Local storage belongs to one browser on one computer. It does not sync between d
 - A game in progress is not saved. Reloading the page starts over.
 
 ## Versions
+
+### 2.4.0 (2026-11-30)
+
+- Runs show their cards in rank order. Wilds fill gaps first, then extend the run upward to the ace, then downward, so J-Q-K with two wilds shows as wild-J-Q-K-wild (10 through A) and never past the ace.
+- Spare wilds join a set when there is one, so a run is never stretched past 14 ranks.
+- New Czech name set, 20 names, also added to Random.
 
 ### 2.3.1 (2026-11-27)
 
