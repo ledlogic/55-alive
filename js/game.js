@@ -1,5 +1,5 @@
 {
-const VERSION='2.6.0';
+const VERSION='2.6.1';
 const $v=document.getElementById('ver');if($v)$v.textContent=`55 Alive · version ${VERSION}`;
 const RN=['★','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const SU=['♠','♥','♦','♣'];
@@ -41,12 +41,20 @@ function solve(hand,wr){
       const s=rec([...rest,{card:c.card,r:14}],w,formed);
       if(s.cost<best.cost)best=s;
     }
+    // Sets: try every mix of suits from the other cards of this rank, since which suits stay behind matters for runs
     const same=rest.filter(x=>x.card.r===c.card.r);
-    for(let j=0;j<=same.length&&best.cost>0;j++){
-      const u=Math.max(0,2-j);if(u>w)continue;
-      const take=new Set(same.slice(0,j));
-      tryM({type:'set',cards:[c.card,...same.slice(0,j).map(x=>x.card)],w:u},rest.filter(x=>!take.has(x)),w-u);
-    }
+    const bySuit=[0,1,2,3].map(su=>same.filter(x=>x.card.s===su));
+    const pick=(su,chosen)=>{
+      if(best.cost===0)return;
+      if(su===4){
+        const j=chosen.length,u=Math.max(0,2-j);if(u>w)return;
+        const take=new Set(chosen);
+        tryM({type:'set',cards:[c.card,...chosen.map(x=>x.card)],w:u},rest.filter(x=>!take.has(x)),w-u);
+        return;
+      }
+      for(let k=0;k<=bySuit[su].length;k++)pick(su+1,[...chosen,...bySuit[su].slice(0,k)]);
+    };
+    pick(0,[]);
     for(let lead=0;lead<=Math.min(w,c.r-1)&&best.cost>0;lead++){
       const ext=(rank,remaining,wl,len,cards,wu)=>{
         if(len>=3)tryM({type:'run',cards,w:wu,start:c.r-lead},remaining,wl);

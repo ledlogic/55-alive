@@ -1,6 +1,6 @@
 # 55 Alive
 
-Current version: 2.6.0
+Current version: 2.6.1
 
 A browser version of 55 Alive, a family rummy game in the Three Thirteen style. You play against 1 to 8 computer players over 11 rounds, from 3 cards up to 13, and the lowest total wins.
 
@@ -22,6 +22,7 @@ The title font loads from Google Fonts. Without an internet connection the game 
 | `css/style.css` | All styles: wood and felt table, cards, badges, score colors, dark mode |
 | `js/game.js` | Game logic: dealing, meld solver, computer players, scoring, history and the start screen |
 | `img/rules.jpg` | Photo of the original handwritten rule sheet |
+| `tests/meld.test.js` | Tests for the meld checker, run with Node.js |
 | `README.md` | This file |
 
 ## House rules
@@ -86,12 +87,34 @@ The game uses the browser's local storage, never cookies. It remembers the numbe
 
 Local storage belongs to one browser on one computer. It does not sync between devices, and the online and local copies keep separate histories. Some browsers tie saved data to the file's location, so moving `index.html` to another folder may start a fresh history. A game left before the final round is not recorded.
 
+## Tests
+
+The meld checker, which decides how a hand is split into sets, runs and unmelded cards, has its own tests. With Node.js installed, run `node tests/meld.test.js` from the `55-alive` folder. No other packages are needed. It prints a pass count and exits with an error if anything fails.
+
+The tests cover:
+
+- Natural sets of 3 to 6 cards for every rank, in every mix of suits with up to 3 copies of a suit.
+- Sets finished with jokers or with the round's wild card in each of the four suits, including three wilds alone.
+- A pair with no wild staying unmelded, whatever the suits.
+- A set that shares its rank with a run, in every suit mix, such as 4♠ 4♥ 4♥ 4♣ alongside a 4♦ 5♦ 6♦ run.
+- Random hands scored again with the suits swapped in all 24 possible ways and the cards in a different order, which must give the same score.
+- Random hands compared against a slow brute-force search that tries every possible grouping of the cards.
+- The melds shown on screen using every card exactly once, each being a legal set or run, and adding up to the score.
+
 ## Known limits
 
 - If two or more players tie for the lowest total, the end screen names only one winner. The score sheet shows the tie correctly.
 - A game in progress is not saved. Reloading the page starts over.
 
 ## Versions
+
+### Tests added (2026-12-02)
+
+- Added `tests/meld.test.js`. The game itself is unchanged, so the version stays 2.6.1.
+
+### 2.6.1 (2026-12-02)
+
+- Fixed sets that skipped a card of the right rank. The game now tries every mix of suits when building a set, so 4♠ 4♥ 4♥ 4♣ is found when the 4♦ is needed in a 4♦ 5♦ 6♦ run. This applies to your hand and to the computer players.
 
 ### 2.6.0 (2026-11-30)
 
